@@ -1,0 +1,34 @@
+<launch>
+
+    <!-- 变量参数 -->
+    <arg name="spawn"     default="true"  />
+    <arg name="keyboard"  default="true"  />
+    <arg name="rviz"      default="true" />
+    <arg name="lin_speed" default="0.5"  />
+    <arg name="ang_speed" default="1.0"   />
+
+
+    <!--加载机器人模型-->
+    <include file="$(find rm_description_for_task)/launch/hero.launch">
+        <arg name="load_chassis" value="true"/>
+        <arg name="roller_type" value="realistic"/>
+        <arg name="paused" value="true"/>
+    </include>
+
+    <!-- 加载控制器参数配置文件 -->
+    <rosparam file="$(find hero_chassis_controller)/config/controllers_sim.yaml" command="load"/>
+
+    <!-- 加载控制器 -->
+    <node if="$(arg spawn)" name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
+          output="screen" args="
+        controller/hero_chassis_controller
+        controller/joint_state_controller"/>
+
+    <!-- 加载rviz -->
+    <node if="$(arg rviz)" name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+    <node if="$(arg rviz)" name="rviz" pkg="rviz" type="rviz" output="log"/>
+
+    <!-- 加载键盘控制 -->
+    <node if="$(arg keyboard)" name="key" pkg="hero_chassis_controller" type="key" output="screen" required="false" args="$(arg lin_speed) $(arg ang_speed)"/>
+
+</launch>
