@@ -26,7 +26,7 @@
 
     <!-- 加载rviz -->
     <node if="$(arg rviz)" name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
-    <node if="$(arg rviz)" name="rviz" pkg="rviz" type="rviz" output="log"/>
+    <node if="$(arg rviz)" name="rviz" pkg="rviz" args="-d $(find hero_chassis_controller)/config/rviz.rviz" type="rviz" output="log"/>
 
     <!-- 加载键盘控制 -->
     <node if="$(arg keyboard)" name="key" pkg="hero_chassis_controller" type="key" output="screen" required="false" args="$(arg lin_speed) $(arg ang_speed)"/>

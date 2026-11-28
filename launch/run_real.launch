@@ -3,9 +3,9 @@
     <!-- 变量参数 -->
     <arg name="spawn"     default="true"  />
     <arg name="keyboard"  default="true"  />
-    <arg name="rviz"      default="false" />
+    <arg name="rviz"      default="true" />
     <arg name="lin_speed" default="0.5"  />
-    <arg name="ang_speed" default="1.0"   />
+    <arg name="ang_speed" default="1.0"  />
 
 
     <!--加载机器人模型-->
@@ -32,7 +32,7 @@
 
     <!-- 加载rviz -->
     <node if="$(arg rviz)" name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
-    <node if="$(arg rviz)" name="rviz" pkg="rviz" type="rviz" output="log"/>
+    <node if="$(arg rviz)" name="rviz" pkg="rviz" type="rviz" args="-d $(find hero_chassis_controller)/config/rviz.rviz" output="log"/>
 
     <!-- 加载键盘控制 -->
     <node if="$(arg keyboard)" name="key" pkg="hero_chassis_controller" type="key" output="screen" required="false" args="$(arg lin_speed) $(arg ang_speed)"/>

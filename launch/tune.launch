@@ -1,0 +1,21 @@
+<launch>
+    <arg name="rate"     default="20"/>
+
+    <!-- 降采样：PidState 是 1kHz × 4 路，rqt_plot 直连会白屏 -->
+    <node pkg="topic_tools" type="throttle" name="thr_lf" output="log"
+          args="messages /controller/hero_chassis_controller/left_front_wheel_pid/state  $(arg rate) /pid/lf"/>
+    <node pkg="topic_tools" type="throttle" name="thr_rf" output="log"
+          args="messages /controller/hero_chassis_controller/right_front_wheel_pid/state $(arg rate) /pid/rf"/>
+    <node pkg="topic_tools" type="throttle" name="thr_lb" output="log"
+          args="messages /controller/hero_chassis_controller/left_back_wheel_pid/state   $(arg rate) /pid/lb"/>
+    <node pkg="topic_tools" type="throttle" name="thr_rb" output="log"
+          args="messages /controller/hero_chassis_controller/right_back_wheel_pid/state  $(arg rate) /pid/rb"/>
+    <node pkg="topic_tools" type="throttle" name="thr_odom" output="log"
+          args="messages /odom $(arg rate) /odom_20"/>
+
+    <node name="plotjuggler" pkg="plotjuggler" type="plotjuggler" output="screen"/>
+    <node name="rqt_plot" pkg="rqt_plot" type="rqt_plot" output="screen"/>
+
+    <node name="rqt_reconfigure" pkg="rqt_reconfigure" type="rqt_reconfigure" output="screen"/>
+
+</launch>
