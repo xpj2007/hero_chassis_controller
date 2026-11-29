@@ -1,6 +1,6 @@
-# Test scaffolding runtime artifacts (test_ai/)
-# Raw recordings, plots, roslaunch/rosbag logs and ROS_HOME are regenerable
-# with run_session.sh / run_ab.sh; keep the scripts, params and report only.
+# test_ai 运行产物（可再生成），两轮套件共用：
+#   sim_test/           当前套件（2026-11-29）
+#   legacy_20251123/    历史归档（2026-11-23~28）
 data/
 analysis/
 logs/
@@ -10,4 +10,4 @@ logs/
 __pycache__/
 *.pyc
 
-# keep the A/B parameter copies (params/*.yaml) and .launch file
+# 保留：README/报告、脚本、scenarios、参数、launch
