@@ -13,8 +13,8 @@ controller:
     #-------力矩限制---------
     effort_limit: 5.0
     #-------加速度限制-------
-    chassis_line_accel_limit: 1.5
-    chassis_angular_accel_limit: 2.0
+    chassis_line_accel_limit: 1000        # 调整速度环时放开限制
+    chassis_angular_accel_limit: 1000     # 调整速度环时放开限制
 
     #--------静止判断: 拆分为两个pid和odom的静止判断------- 当前先沿用仿真的数据未测定
     #pid静止判断
@@ -40,38 +40,38 @@ controller:
 
     #--------PID参数--------
     left_front_wheel_pid:
-      p: 2.4
-      i: 0.8
+      p: 0.14
+      i: 0.85
       d: 0.0
-      i_clamp_max: 0.8
-      i_clamp_min: -0.8
+      i_clamp_max: 2.0
+      i_clamp_min: -2.0
       antiwindup: true
       publish_state: true
 
     right_front_wheel_pid:
-      p: 2.4
-      i: 0.8
+      p: 0.14
+      i: 0.85
       d: 0.0
-      i_clamp_max: 0.8
-      i_clamp_min: -0.8
+      i_clamp_max: 2.0
+      i_clamp_min: -2.0
       antiwindup: true
       publish_state: true
 
     left_back_wheel_pid:
-      p: 2.4
-      i: 0.8
+      p: 0.14
+      i: 0.85
       d: 0.0
-      i_clamp_max: 0.8
-      i_clamp_min: -0.8
+      i_clamp_max: 2.0
+      i_clamp_min: -2.0
       antiwindup: true
       publish_state: true
 
     right_back_wheel_pid:
-      p: 2.4
-      i: 0.8
+      p: 0.14
+      i: 0.85
       d: 0.0
-      i_clamp_max: 0.8
-      i_clamp_min: -0.8
+      i_clamp_max: 2.0
+      i_clamp_min: -2.0
       antiwindup: true
       publish_state: true
 

@@ -31,4 +31,4 @@ BEGIN {
 ')
 
 echo "发送: cansend can0 200#$HEX"
-# cansend can0 200#$HEX
+cansend can0 200#$HEX

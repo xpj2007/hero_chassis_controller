@@ -2,11 +2,11 @@
 
 while read -r line; do
     # 提取 CAN ID
-    can_id=$(echo "$line" | awk '{print $3}')
+    can_id=$(echo "$line" | awk '{print $2}')
     
     # 判断 ID 是否匹配
     if [ "$can_id" == "$1" ]; then
-        data=($(echo "$line" | awk '{print $5, $6, $7, $8, $9, $10, $11, $12}'))
+        data=($(echo "$line" | awk '{print $4, $5, $6, $7, $8, $9, $10, $11}'))
         
         # 角度
         enc=$(( 16#${data[0]} * 256 + 16#${data[1]} ))
