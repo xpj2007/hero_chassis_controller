@@ -1,0 +1,9 @@
+{
+  "name": "chain_timeout",
+  "description": "实车链路 cmd_vel 超时：只发 1 帧 0.3 m/s，沉默 8s，检查是否保持最后指令。",
+  "phases": [
+    {"name": "settle", "dur": 2.0, "vx": 0.0, "vy": 0.0, "wz": 0.0},
+    {"name": "single_cmd_then_silence", "dur": 8.0, "vx": 0.3, "vy": 0.0, "wz": 0.0, "publish": "once"},
+    {"name": "explicit_zero", "dur": 3.0, "vx": 0.0, "vy": 0.0, "wz": 0.0}
+  ]
+}

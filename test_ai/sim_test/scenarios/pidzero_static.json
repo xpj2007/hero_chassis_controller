@@ -1,0 +1,10 @@
+{
+  "name": "pidzero_static",
+  "description": "PID 全 0 的 50s 静置：把“PID 制动”从“落地/接触蠕动”里分离出来（诊断用，非正式参数）。",
+  "params": "params/pidzero.yaml",
+  "spawn_z": 0.5,
+  "phases": [
+    {"name": "fall_and_settle", "dur": 10.0, "vx": 0.0, "vy": 0.0, "wz": 0.0},
+    {"name": "static_hold", "dur": 40.0, "vx": 0.0, "vy": 0.0, "wz": 0.0}
+  ]
+}

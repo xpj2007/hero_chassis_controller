@@ -1,0 +1,17 @@
+{
+  "name": "chain_steps",
+  "description": "实车链路六向阶跃 + 1.0 m/s 高速，覆盖 CAN 指令/反馈、传输比、四轮符号、PID 与 odom。",
+  "phases": [
+    {"name": "settle", "dur": 2.0, "vx": 0.0, "vy": 0.0, "wz": 0.0},
+    {"name": "vx_pos", "dur": 5.0, "vx": 0.3, "vy": 0.0, "wz": 0.0},
+    {"name": "rest1", "dur": 1.0, "vx": 0.0, "vy": 0.0, "wz": 0.0},
+    {"name": "vx_neg", "dur": 5.0, "vx": -0.3, "vy": 0.0, "wz": 0.0},
+    {"name": "rest2", "dur": 1.0, "vx": 0.0, "vy": 0.0, "wz": 0.0},
+    {"name": "vy_pos", "dur": 5.0, "vx": 0.0, "vy": 0.3, "wz": 0.0},
+    {"name": "rest3", "dur": 1.0, "vx": 0.0, "vy": 0.0, "wz": 0.0},
+    {"name": "wz_pos", "dur": 5.0, "vx": 0.0, "vy": 0.0, "wz": 0.5},
+    {"name": "rest4", "dur": 1.0, "vx": 0.0, "vy": 0.0, "wz": 0.0},
+    {"name": "vx_fast", "dur": 4.0, "vx": 1.0, "vy": 0.0, "wz": 0.0},
+    {"name": "stop", "dur": 2.0, "vx": 0.0, "vy": 0.0, "wz": 0.0}
+  ]
+}

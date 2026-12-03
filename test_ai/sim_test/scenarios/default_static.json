@@ -1,0 +1,10 @@
+{
+  "name": "default_static",
+  "description": "正式配置(mode=1)：0.5m 落地 + 70s 零指令静置。看启动瞬态、静止闩锁、odom 冻结、GT 蠕动。",
+  "params": "config/controllers_sim.yaml",
+  "spawn_z": 0.5,
+  "phases": [
+    {"name": "fall_and_settle", "dur": 25.0, "vx": 0.0, "vy": 0.0, "wz": 0.0},
+    {"name": "static_hold", "dur": 45.0, "vx": 0.0, "vy": 0.0, "wz": 0.0}
+  ]
+}

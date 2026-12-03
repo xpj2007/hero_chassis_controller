@@ -1,0 +1,10 @@
+{
+  "name": "lowspawn_static",
+  "description": "正式配置：出生高度 0.1466m（不自由落体）+ 50s 静置，与 default_static 对照，分离“落地激励”与“闩锁/蠕动”。",
+  "params": "config/controllers_sim.yaml",
+  "spawn_z": 0.1466,
+  "phases": [
+    {"name": "settle", "dur": 10.0, "vx": 0.0, "vy": 0.0, "wz": 0.0},
+    {"name": "static_hold", "dur": 40.0, "vx": 0.0, "vy": 0.0, "wz": 0.0}
+  ]
+}

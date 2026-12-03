@@ -2,10 +2,11 @@
 
 ## Overview
 
-This is controller for the assignment (see Chinese [requirement](doc/requirement.md)) which assess
-DynamicX reserve member.
+This is controller for the assignment (see Chinese [requirement](doc/requirement.md) and
+[requirement2](doc/requirement2.md)) which assess DynamicX reserve member. It supports both Gazebo
+simulation and the real robot through `rm_hw`, using M3508/C620 motors and a mecanum wheel chassis.
 
-**Keywords:** RoboMaster, ROS, ros_control, mecanum wheel
+**Keywords:** RoboMaster, ROS, ros_control, mecanum wheel, CAN, rm_hw, PID
 
 ### License
 
@@ -26,6 +27,7 @@ research code, expect that it changes often and any fitness for a particular pur
 
 - [Robot Operating System (ROS)](http://wiki.ros.org) (middleware for robotics),
 - [rm_description_for_task](https://github.com/Bluefairy-ljy/rm_description_for_task.git)
+- [rm_hw](https://github.com/rm-controls/rm_control/tree/master/rm_hw)
 - controller_interface
 - hardware_interface
 - pluginlib
@@ -33,6 +35,8 @@ research code, expect that it changes often and any fitness for a particular pur
 - realtime_tools
 - nav_msgs
 - tf2, tf2_ros, tf2_geometry_msgs
+- joint_state_controller, controller_manager
+- rviz, plotjuggler, rqt_plot
 
 #### Building
 
@@ -50,27 +54,42 @@ using
 
 Run the simulation and controller with:
 
-	roslaunch hero_chassis_controller run_simulation_and_controller.launch
+	roslaunch hero_chassis_controller run.launch sim:=true
 
 Then unpause the simulation :
 
 	rosservice call /gazebo/unpause_physics
 
+Run the controller on the real robot with:
+
+	roslaunch hero_chassis_controller run.launch sim:=false
+
 Run the keyboard teleop in another terminal (publishes to `/cmd_vel`) :
 
 	rosrun hero_chassis_controller key
+
+Tune the PID controllers with PlotJuggler and rqt in another terminal :
+
+	roslaunch hero_chassis_controller tune.launch
 
 ## Config files
 
 Config file config
 
-* **controllers.yaml**  Params of hero_chassis_controller and joint_state_controller.
+* **controllers_sim.yaml**  Params of hero_chassis_controller and joint_state_controller in simulation.
+* **controllers_real.yaml**  Params of hero_chassis_controller and joint_state_controller on the real robot.
+* **hero_hw.yaml**  Params of rm_hw CAN bus, motor ids and control loop.
+* **rviz.rviz**  RViz layout for the hero chassis model.
 
 ## Launch files
 
-* **run_simulation_and_controller.launch:** Hero chassis only simulation and hero chassis controller
+* **run.launch:** Start the simulation or the real robot according to the `sim` argument.
 
-* **load_controller.launch:** Load controllers.yaml and start hero_chassis_controller and joint_state_controller
+* **run_sim.launch:** Hero chassis only simulation, load controllers_sim.yaml and start hero_chassis_controller.
+
+* **run_real.launch:** Load hero_hw.yaml, controllers_real.yaml and rm_hw, then start hero_chassis_controller.
+
+* **tune.launch:** Throttle the PID topics and start PlotJuggler, rqt_plot and rqt_reconfigure.
 
 ## Bugs & Feature Requests
 
