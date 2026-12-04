@@ -84,6 +84,12 @@ Config file config
 ## Launch files
 
 * **run.launch:** Start the simulation or the real robot according to the `sim` argument.
+    - **`sim`** Select the target: `true` for Gazebo simulation, `false` for the real robot. Default: `true`.
+    - **`spawn`** Start the controller spawner. Set to `false` if the controllers are spawned manually. Default: `true`.
+    - **`keyboard`** Start the keyboard teleop node (`key`) that publishes to `/cmd_vel`. Default: `true`.
+    - **`rviz`** Start `robot_state_publisher` and RViz. Default: `true`.
+    - **`lin_speed`** Keyboard linear speed in m/s. Default: `0.5`.
+    - **`ang_speed`** Keyboard angular speed in rad/s. Default: `1.0`.
 
 * **run_sim.launch:** Hero chassis only simulation, load controllers_sim.yaml and start hero_chassis_controller.
 
