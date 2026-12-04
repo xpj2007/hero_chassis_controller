@@ -1,8 +1,0 @@
-{
-  "name": "chain_static",
-  "description": "实车链路静置：2s 建立 + 8s 零指令，检查 rm_hw 反馈、关节零速、odom 冻结。",
-  "phases": [
-    {"name": "settle", "dur": 2.0, "vx": 0.0, "vy": 0.0, "wz": 0.0},
-    {"name": "hold", "dur": 8.0, "vx": 0.0, "vy": 0.0, "wz": 0.0}
-  ]
-}
